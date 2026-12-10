@@ -23,20 +23,22 @@ pipeline {
         '''
       }
     }
+    
     stage('Code Build') {
-    agent {
-        docker {
-            image 'python:3.12-slim'
-            reuseNode true
+        agent {
+            docker {
+                image 'python:3.12-slim'
+                reuseNode true
+            }
+        }
+        steps {
+            sh '''
+                python -m pip install --no-cache-dir --target /tmp/python-packages -r app/requirements.txt
+                python -m py_compile app/app.py
+            '''
         }
     }
-    steps {
-        sh '''
-            python -m pip install --user -q -r app/requirements.txt
-            python -m py_compile app/app.py
-        '''
-    }
-}
+
 
     stage('Containerized Deployment') {
       steps {
