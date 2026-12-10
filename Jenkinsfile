@@ -99,7 +99,7 @@ pipeline {
       '''
       archiveArtifacts artifacts: 'reports/**', allowEmptyArchive: true
       emailext(
-        to: 'YOUR_EMAIL@gmail.com',
+        to: 'sairadotmalik@gmail.com',
         subject: "Jenkins Build #${env.BUILD_NUMBER} - ${currentBuild.currentResult}",
         body: "Build number: ${env.BUILD_NUMBER}\nStatus: ${currentBuild.currentResult}\nBuild URL: ${env.BUILD_URL}",
         attachmentsPattern: 'reports/report.xml'
