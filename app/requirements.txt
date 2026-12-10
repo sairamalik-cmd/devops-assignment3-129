@@ -1,0 +1,4 @@
+cat > app/requirements.txt <<'EOF'
+Flask==3.0.3
+PyMySQL==1.1.1
+EOF
